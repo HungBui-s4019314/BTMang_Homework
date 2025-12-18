@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập Mảng - new1</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .card {
+      border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 12px 0;
+      background: #fff;
+    }
+    input[type="text"], input[type="number"], textarea {
+      padding: 10px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc;
+      width: 100%; box-sizing: border-box;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    button {
+      padding: 10px 12px; font-size: 15px; cursor: pointer;
+      border-radius: 10px; border: 1px solid #ccc; background: #f7f7f7;
+    }
+    button:hover { background: #efefef; }
+    .btn-primary { background: #9dff8d; border-color: #7fe96c; }
+    .btn-primary:hover { background: #8cf57a; }
+    .muted { color: #666; font-size: 14px; }
+    .resultBox {
+      white-space: pre-wrap;
+      background: #0b1020; color: #e6e6e6;
+      border-radius: 10px; padding: 12px; min-height: 60px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: #f2f2f2; border: 1px solid #ddd; font-size: 13px;
+    }
+    .gridButtons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card" id="nhapMang">
+      <h2 style="color:rgb(120, 59, 13);">1) Nhập mảng số nguyên</h2>
+
+      <label class="muted">Nhập các số nguyên (phân tách bằng dấu phẩy):</label>
+      <textarea id="intArrayInput" placeholder="Ví dụ: 1, -2, 3, 4"></textarea>
+
+      <div class="row" style="margin-top:10px;">
+        <button class="btn-primary" id="btnSaveArray">Lưu mảng</button>
+        <button id="btnClearArray">Xóa mảng</button>
+        <span class="pill">Mảng hiện tại: <b id="currentArray">[]</b></span>
+      </div>
+
+      <hr size="3" color="gray" width="100%" />
+
+      <h3>Thêm nhanh 1 số vào mảng</h3>
+      <div class="row">
+        <div style="flex:1; min-width:240px;">
+          <input type="number" id="singleIntInput" placeholder="Nhập 1 số nguyên..." />
+        </div>
+        <button id="btnAddOne">Thêm số</button>
+      </div>
+    </div>
+
+    <div class="card" id="chucNang">
+      <h2 style="color:rgb(120, 59, 13); text-align:left;">2) Chọn chức năng</h2>
+
+      <div class="gridButtons">
+        <button data-action="sumPositive">1. Tổng các số dương</button>
+        <button data-action="countPositive">2. Đếm số dương</button>
+        <button data-action="minAll">3. Số nhỏ nhất trong mảng</button>
+        <button data-action="minPositive">4. Số dương nhỏ nhất</button>
+        <button data-action="lastEven">5. Số chẵn cuối cùng (không có => -1)</button>
+        <button data-action="sortAsc">7. Sắp xếp tăng dần</button>
+        <button data-action="firstPrime">8. Số nguyên tố đầu tiên (không có => -1)</button>
+        <button data-action="comparePosNeg">10. So sánh số lượng dương và số âm</button>
+      </div>
+
+      <hr size="3" color="gray" width="100%" />
+
+      <h3>6) Đổi chỗ 2 giá trị theo vị trí</h3>
+      <div class="row">
+        <div style="flex:1; min-width:220px;">
+          <label class="muted">Vị trí i (0..n-1)</label>
+          <input type="number" id="swapI" placeholder="Ví dụ: 0" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <label class="muted">Vị trí j (0..n-1)</label>
+          <input type="number" id="swapJ" placeholder="Ví dụ: 2" />
+        </div>
+        <button id="btnSwap">Đổi chỗ</button>
+      </div>
+
+      <hr size="3" color="gray" width="100%" />
+
+      <h3>9) Nhập thêm mảng số thực, đếm có bao nhiêu số nguyên</h3>
+      <label class="muted">Nhập số thực (phân tách bằng dấu phẩy). Ví dụ: 1.5, 2, -3, 4.0</label>
+      <input type="text" id="realArrayInput" placeholder="Ví dụ: 1.5, 2, -3, 4.0" />
+      <div class="row" style="margin-top:10px;">
+        <button id="btnCountIntegerInReal">Đếm số nguyên trong mảng số thực</button>
+      </div>
+    </div>
+
+    <div class="card" id="ketQua">
+      <h2 style="color:rgb(120, 59, 13);">3) Kết quả</h2>
+      <div class="resultBox" id="resultBox">Chưa có kết quả. Hãy lưu mảng rồi bấm chức năng.</div>
+    </div>
+  </div>
+
+  <!-- vì new1.js nằm cùng folder homework với new1.html -->
+  <script src="./new1.js"></script>
+</body>
+</html>
